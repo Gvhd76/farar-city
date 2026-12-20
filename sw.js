@@ -1,4 +1,4 @@
-const key = 'farar-1.13.0'
+const key = 'farar-1.14.0'
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches

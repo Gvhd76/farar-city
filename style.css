@@ -2754,3 +2754,508 @@ input {
     display: none;
   }
 }
+/* Proximity chat and rooftop duel */
+#hud .speechLayer,
+.speechLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.roomBubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.4em 0.78em;
+  border: 1px solid #e2c2fd;
+  border-radius: 13px;
+  background: #281a3af0;
+  color: #fff4ff;
+  text-align: center;
+  line-height: 1.55;
+  font-size: clamp(12px, 3.54cqh, 19px);
+  font-weight: 680;
+  max-width: min(36cqw, 20em);
+  box-shadow: 0 3px 14px #15182244;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.roomBubble:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 5px);
+  border: 6px solid transparent;
+  border-top-color: #e2c2fd;
+}
+.roomBubble.ownTalk {
+  background: #0b3645f2;
+  border-color: #76dfcc;
+}
+.roomBubble.ownTalk:after {
+  border-top-color: #76dfcc;
+}
+#quickRoof,
+.duelEntry,
+#panel .duelEntry {
+  background: linear-gradient(112deg, #572423f5, #8a401df5);
+  border: 1px solid #ffa55dbf;
+  color: #ffdfb6;
+  font-weight: 800;
+}
+#quickRoof svg,
+.duelEntry svg {
+  color: #ffb24e;
+}
+#teamTask {
+  flex: 1;
+}
+#panel .crewFooter .flat {
+  padding-inline: 0.86em;
+  margin: 0;
+}
+.roofIntro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1em;
+}
+.roofIntro > div {
+  background: linear-gradient(125deg, #132638e6, #141c2c);
+  border-radius: 1em;
+  border: 1px solid #9ed5fa29;
+  padding: 1.08em;
+}
+.roofIntro > div:first-child {
+  background: linear-gradient(130deg, #6e3c2a88, #182634);
+}
+.roofIntro b,
+.roofIntro strong {
+  font-size: 1.18em;
+}
+.roofIntro small {
+  display: block;
+  color: #b9d1e4;
+  line-height: 1.75;
+  font-size: 0.95em;
+  margin-top: 0.7em;
+}
+#panel .roofIntro p {
+  font-size: 1em;
+  line-height: 1.82;
+  margin: 0.5em 0;
+}
+#panel .roofIntro .flat {
+  margin-top: 0.65em;
+  justify-content: center;
+}
+#roofGame {
+  position: absolute;
+  inset: 0;
+  background: #0f1c2b;
+  z-index: 10;
+  direction: ltr;
+  --padX: max(2cqw, var(--inset-left), var(--inset-right));
+  --padY: max(3.35cqh, var(--inset-bottom));
+  --d: clamp(44px, 14cqh, 82px);
+  font-size: clamp(12px, min(3.55cqh, 2cqw), 21px);
+  color: white;
+  overflow: hidden;
+}
+#roofGame canvas,
+.roofShade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.roofShade {
+  pointer-events: none;
+  box-shadow: inset 0 0 16cqh #1c102556;
+  transition: box-shadow 0.16s;
+}
+.roofHurt .roofShade {
+  box-shadow: inset 0 0 16cqh 4cqh #ed452fc9;
+}
+.roofButton,
+#roofStats,
+#roofHeading,
+#roofHint,
+#roofEvent,
+.roofName,
+#roofForm {
+  position: absolute;
+  background: linear-gradient(125deg, #111b2bef, #192638e6);
+  border: 1px solid #f7f5ff80;
+  box-shadow: 0 0.24em 0.85em #09162f33;
+  border-radius: 1em;
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  justify-content: center;
+  direction: rtl;
+}
+.roofButton {
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  gap: 0.45em;
+  z-index: 2;
+}
+.roofButton svg {
+  width: 48%;
+  height: 48%;
+  stroke-width: 2.1;
+}
+.roofButton:active {
+  scale: 0.93;
+  filter: brightness(1.25);
+}
+#roofExit,
+#roofChat {
+  top: var(--padY);
+  left: var(--padX);
+  width: calc(0.78 * var(--d));
+  height: calc(0.78 * var(--d));
+}
+#roofChat {
+  left: calc(var(--padX) + var(--d));
+  background: #41295eee;
+}
+#roofStats {
+  top: var(--padY);
+  right: var(--padX);
+  flex-direction: column;
+  min-width: 10em;
+  padding: 0.47em 1em;
+  gap: 0.32em;
+  font-size: 0.94em;
+}
+#roofStats i,
+.roofName i {
+  display: block;
+  width: 100%;
+  background: #070f18;
+  height: 0.45em;
+  border-radius: 1em;
+}
+#roofStats i b,
+.roofName i:before {
+  display: block;
+  content: '';
+  width: 100%;
+  height: 100%;
+  background: #5fe0bc;
+  border-radius: 1em;
+  transform-origin: right;
+  transition: transform 0.15s;
+}
+#roofHeading {
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--padY);
+  padding: 0.54em 0.95em;
+  gap: 0.8em;
+}
+#roofHeading b {
+  color: #ffcd56;
+}
+.roofName {
+  padding: 0.32em 0.74em;
+  font-size: 0.9em;
+  flex-direction: column;
+  gap: 0.25em;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+.roofName i {
+  height: 0.29em;
+  transition: transform 0.2s;
+}
+.roofName i:before {
+  background: #ff8364;
+}
+#roofGame .protected {
+  border-color: #69f7ff;
+  box-shadow: 0 0 1.12em #54f7f6bf;
+  color: #63e9fc;
+}
+#roofArrows {
+  position: absolute;
+  left: var(--padX);
+  bottom: var(--padY);
+  display: flex;
+  gap: 0.6em;
+  z-index: 2;
+}
+#roofArrows button {
+  position: static;
+}
+#roofFire {
+  right: var(--padX);
+  bottom: var(--padY);
+  width: calc(1.34 * var(--d));
+  height: calc(1.34 * var(--d));
+  color: #342015;
+  background: linear-gradient(145deg, #ffe25a, #ffad05);
+  box-shadow:
+    0 5px 0 #b46012,
+    0 6px 19px #48280070;
+  border: 2px solid #fff4bf;
+}
+#roofShield {
+  right: calc(var(--padX) + 1.58 * var(--d));
+  bottom: var(--padY);
+  color: #89f1e2;
+}
+#roofShield span {
+  position: absolute;
+  bottom: 0.12em;
+  right: 0.12em;
+  line-height: 1.6;
+  border-radius: 50%;
+  background: #163646;
+  min-width: 1.55em;
+}
+#roofShield span:empty {
+  display: none;
+}
+#roofGun,
+#roofAmmo {
+  font-size: 0.96em;
+  height: calc(0.73 * var(--d));
+  width: auto;
+  min-width: 5.7em;
+  padding: 0 0.78em;
+  border-radius: 0.9em;
+  white-space: nowrap;
+}
+#roofGun svg,
+#roofAmmo svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: #ffce55;
+}
+#roofGun {
+  bottom: calc(var(--padY) + var(--d) * 1.56);
+  right: var(--padX);
+}
+#roofAmmo {
+  bottom: calc(var(--padY) + var(--d) * 1.14);
+  left: var(--padX);
+}
+#roofBell,
+#roofAim,
+#roofHint,
+#roofEvent {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+#roofBell {
+  top: 42%;
+  font: 7.3em Lale;
+  color: #fff0aa;
+  text-shadow:
+    0.05em 0.06em #b04720,
+    0 0.07em 0.15em #1d234a66;
+}
+#roofHint,
+#roofEvent {
+  top: 83%;
+  color: #fff3cb;
+  padding: 0.42em 0.86em;
+}
+#roofHint:empty,
+#roofEvent:empty {
+  display: none;
+}
+#roofEvent {
+  top: 21%;
+  color: #ffda8b;
+  font-size: 1.16em;
+}
+#roofAim {
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  filter: drop-shadow(0 1px 2px #141318);
+  color: #fff;
+  z-index: 1;
+}
+#roofAim:after,
+#roofAim:before,
+#roofAim i {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.33em;
+  height: 0.33em;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  border-radius: 50%;
+}
+#roofAim:before {
+  box-shadow:
+    1em 0,
+    -1em 0;
+}
+#roofAim:after {
+  box-shadow:
+    0 1em,
+    0 -1em;
+}
+#roofAim.landed {
+  color: #ffc842;
+  border-color: currentColor;
+}
+#roofAim.pop {
+  animation: roofKick 0.15s ease-out;
+}
+@keyframes roofKick {
+  from {
+    scale: 1.28;
+  }
+  to {
+    scale: 1;
+  }
+}
+#roofCover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 23% 10%, #77392070, #0c192bc9);
+  backdrop-filter: blur(4px);
+  z-index: 6;
+  direction: rtl;
+}
+#roofDialog {
+  padding: 1.2em 1.5em;
+  width: min(87%, 36em);
+  border-radius: 1.25em;
+  border: 1px solid #c1e0f455;
+  background: linear-gradient(135deg, #102337, #191d32);
+  box-shadow: 0 1em 7em #0c15367d;
+  text-align: center;
+  max-height: 94%;
+  overflow: auto;
+}
+#roofDialog strong {
+  font-size: 1.68em;
+  color: var(--gold);
+}
+#roofDialog p {
+  line-height: 1.75;
+  margin: 0.4em auto 0.9em;
+  color: #d9e8f4;
+}
+#roofDialog .flat {
+  margin: 0.44em 0.28em 0;
+  width: 43%;
+  justify-content: center;
+}
+#roofDialog .flat:disabled {
+  opacity: 0.42;
+}
+.roofList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.38em;
+}
+.roofList span {
+  background: #273d51;
+  padding: 0.5em;
+  border-radius: 0.62em;
+}
+#roofForm {
+  top: calc(var(--padY) + 0.92 * var(--d));
+  left: var(--padX);
+  padding: 0.63em;
+  width: min(47cqw, 24em);
+  flex-wrap: wrap;
+  z-index: 3;
+  gap: 0.3em;
+}
+#roofForm div {
+  width: 100%;
+  max-height: 34cqh;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#roofForm p {
+  font-size: 0.96em;
+  margin: 0.32em 0;
+  overflow-wrap: anywhere;
+}
+#roofForm input {
+  border-radius: 9px;
+  border: 1px solid #ababbb;
+  background: #111a23;
+  flex: 1;
+  min-width: 0;
+  padding: 0.51em;
+  font-size: 16px;
+  user-select: text;
+}
+#roofForm button {
+  padding: 0.5em;
+  color: #ffcd55;
+}
+@container playfield (max-height:355px) {
+  .roofIntro > div {
+    padding: 0.6em;
+  }
+  #panel .roofIntro p {
+    font-size: 0.92em;
+    line-height: 1.6;
+  }
+  #panel .crewFooter .flat {
+    padding-inline: 0.58em;
+  }
+  #quickRoof svg {
+    display: none;
+  }
+  #roofHint {
+    font-size: 0.87em;
+    top: 73%;
+  }
+}
+#hud #strikeReadout {
+  top: 48%;
+  left: 50%;
+  pointer-events: none;
+  color: #ffdd86;
+  font-size: 1.04em;
+  font-weight: 900;
+  text-shadow:
+    0 2px 3px #1c182f,
+    0 0 4px #000;
+  white-space: nowrap;
+}
+#hud #strikeReadout.cleanHit {
+  color: #ffb45c;
+  font-size: 1.25em;
+}
+#focus.precise {
+  filter: drop-shadow(0 0 3px #ffc53c);
+}
+#roofDialog .flat {
+  display: inline-flex;
+}
+#roofLife,
+#roofTime,
+#roofBell,
+#roofHint,
+#roofEvent {
+  direction: rtl;
+}
+#roofAmmo span {
+  direction: ltr;
+}
