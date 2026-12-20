@@ -2360,3 +2360,397 @@ input {
     font-size: 12px;
   }
 }
+/* Invitations, party radar and Persian room chat */
+#onlineHome,
+.crewLink {
+  background: linear-gradient(115deg, #231637f5, #502d6bfa);
+  border: 1px solid #e6b2ffb5;
+  color: #f9eaff;
+  gap: 0.55em;
+  font-weight: 800;
+}
+#onlineHome {
+  font-size: clamp(13px, 1.12cqw, 20px);
+  height: var(--round);
+  border-radius: 3em;
+  padding: 0 1.08em;
+  direction: rtl;
+  box-shadow: 0 4px 16px #0e042955;
+}
+#onlineHome svg,
+.crewLink svg {
+  color: #e6abff;
+}
+#panel:is(.joinPanel, .crewPanel) {
+  width: min(94cqw, 805px);
+  border: 1px solid #b797d766;
+  background: radial-gradient(ellipse at 70% 0%, #3b2959, #142037 58%, #0b1525);
+  padding: clamp(12px, 3.8cqh, 26px);
+  font-size: clamp(13px, 3.5cqh, 17px);
+}
+#panel:is(.joinPanel, .crewPanel) header {
+  margin-bottom: 0.65em;
+}
+.joinGrid,
+.crewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+.joinGrid section,
+.crewInfo,
+.textChat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  min-width: 0;
+  background: #08162888;
+  border: 1px solid #acaed12b;
+  border-radius: 15px;
+  padding: 1em;
+  gap: 0.65em;
+}
+.crewSymbol {
+  color: #e6b0ff;
+  background: #ba87ef29;
+  width: 2.7em;
+  height: 2.7em;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 1.04em;
+}
+.crewSymbol svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+.joinGrid strong {
+  font: 400 1.68em/1 Lale;
+  color: #fff;
+}
+#panel .joinGrid p {
+  margin: 0;
+  line-height: 1.7;
+}
+#panel .joinGrid button.flat {
+  margin: 0;
+  justify-content: center;
+}
+#room,
+#crewAddress,
+#chatInput {
+  font:
+    500 16px/1.35 Vazir,
+    sans-serif;
+  letter-spacing: 0;
+  border: 1px solid #66748c;
+  color: white;
+  background: #071426;
+  margin: 0;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}
+#room {
+  font: 600 clamp(13px, 2.1cqw, 18px)/1.6 monospace;
+}
+#crewNotice {
+  margin-top: 0.7em;
+  color: #e3daf4;
+  line-height: 1.6;
+}
+#panel .joinNow,
+#panel .invite {
+  border-color: #d6a5ff94;
+  color: #f5dcff;
+  background: #573675;
+}
+.crewGrid {
+  grid-template-columns: minmax(210px, 0.75fr) 1.3fr;
+  gap: 0.7em;
+  height: clamp(184px, 56cqh, 380px);
+}
+.crewInfo,
+.textChat {
+  padding: 0.69em;
+  gap: 0.46em;
+  min-height: 0;
+}
+#crewStatus {
+  font-size: 0.92em;
+  color: #78f3cd;
+  font-weight: 740;
+}
+#copyCode {
+  font: 700 clamp(13px, 1.92cqw, 19px)/1.6 monospace;
+  gap: 0.36em;
+  color: #fff;
+  white-space: nowrap;
+  user-select: text;
+}
+#copyCode svg {
+  width: 1.05em;
+  color: #dfbaff;
+}
+#panel .invite {
+  min-height: 2.5em;
+  padding: 0.35em;
+  justify-content: center;
+}
+#members,
+#feed {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#members {
+  font-size: 0.92em;
+  line-height: 1.9;
+}
+#members button {
+  color: #dfc4ff;
+  text-align: right;
+  font-size: inherit;
+  min-height: 2.05em;
+}
+#members div {
+  color: #b4cad8;
+}
+.exitCrew {
+  font-size: 0.94em;
+  color: #ffaea1;
+  justify-content: flex-start;
+  gap: 0.4em;
+  font-weight: 720;
+}
+#feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52em;
+  padding: 0.1em 0.2em;
+  direction: ltr;
+}
+#feed > div {
+  flex: none;
+  direction: rtl;
+  max-width: 89%;
+  line-height: 1.5;
+  padding: 0.37em 0.72em;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+#feed small {
+  color: #ffda8b;
+  font-size: 0.81em;
+}
+#feed .mine {
+  align-self: flex-end;
+  background: #19485a;
+  border-bottom-right-radius: 2px;
+}
+#feed .theirs {
+  align-self: flex-start;
+  background: #43305a;
+  border-bottom-left-radius: 2px;
+}
+#feed .theirs small {
+  color: #f0bbff;
+}
+#feed .firstNote {
+  margin: auto;
+  align-self: center;
+  text-align: center;
+  color: #b1c7d9;
+  line-height: 1.9;
+  max-width: 28em;
+}
+#sendChat {
+  display: flex;
+  gap: 0.37em;
+  align-items: center;
+}
+#chatInput {
+  text-align: start;
+  direction: rtl;
+  font-size: 16px;
+  min-width: 0;
+  padding: 0.52em 0.7em;
+}
+#sendNow {
+  background: var(--gold);
+  color: #152336;
+  width: 2.9em;
+  height: 2.9em;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+#sendNow svg {
+  transform: rotate(-82deg);
+  width: 1.46em;
+  height: 1.46em;
+}
+#panel #replies {
+  display: flex;
+  gap: 0.33em;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  flex-shrink: 0;
+}
+#panel #replies button {
+  touch-action: pan-x;
+  flex-shrink: 0;
+  padding: 0.36em 0.74em;
+  font-size: 0.94em;
+  color: #ddcafa;
+  border-radius: 18px;
+  border: 1px solid #b392e57a;
+  background: #ad81fc10;
+}
+.crewFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+  margin-top: 0.7em;
+}
+.crewFooter button {
+  width: auto;
+  min-height: 2.9em;
+  flex-shrink: 0;
+}
+#teamTask {
+  color: #ebcaff;
+}
+#crewHud,
+#teamPeek {
+  display: none;
+}
+#hud.together:not(.racing):not(.boxing) #crewHud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  direction: ltr;
+  gap: 0.34em;
+  top: calc(var(--top) + var(--rad) + 0.43em);
+  left: var(--left);
+  pointer-events: none;
+}
+#teamChat,
+#teamNav,
+#hud.together:not(.racing) #teamPeek:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  background: #251836de;
+  border: 1px solid #c881f5a1;
+  direction: rtl;
+  border-radius: 11px;
+  box-shadow: 0 2px 6px #0003;
+  color: white;
+  padding: 0.35em 0.62em;
+  line-height: 1.4;
+  font-weight: 750;
+}
+#teamChat {
+  pointer-events: auto;
+  min-height: 2.78em;
+}
+#teamChat svg,
+#teamNav svg {
+  color: #edaaff;
+}
+#teamNav {
+  font-size: 0.95em;
+  background: #0b1525dc;
+  border: 0;
+}
+#crewUnread:not(:empty) {
+  border-radius: 50px;
+  min-width: 1.44em;
+  color: #1b112a;
+  background: var(--gold);
+}
+#hud.together:not(.racing) #teamPeek:not([hidden]) {
+  top: calc(var(--top) + 4em);
+  left: 50%;
+  translate: -50% 0;
+  max-width: 42cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  padding: 0.52em 0.88em;
+}
+@container playfield (max-height:365px) {
+  #panel:is(.joinPanel, .crewPanel) {
+    max-height: 98cqh;
+    padding: 9px 13px;
+  }
+  #panel:is(.joinPanel, .crewPanel) header {
+    margin-bottom: 0.42em;
+  }
+  #onlineHome {
+    height: 36px;
+  }
+  .joinGrid section {
+    gap: 0.4em;
+    padding: 0.7em;
+  }
+  .crewSymbol {
+    display: none;
+  }
+  .crewGrid {
+    height: clamp(160px, 57cqh, 212px);
+  }
+  .crewInfo,
+  .textChat {
+    gap: 0.26em;
+    padding: 0.43em;
+  }
+  .crewFooter {
+    margin-top: 0.45em;
+  }
+  #hud.together #crewHud {
+    font-size: 12px;
+  }
+  #teamNav {
+    max-width: 15em;
+  }
+}
+@media (max-height: 260px) and (orientation: landscape) {
+  #panel.crewPanel:has(#chatInput:focus) .crewInfo,
+  #panel.crewPanel:has(#chatInput:focus) header,
+  #panel.crewPanel:has(#chatInput:focus) .crewFooter {
+    display: none;
+  }
+  #panel.crewPanel:has(#chatInput:focus) .crewGrid {
+    display: flex;
+    height: 80cqh;
+  }
+  #panel.crewPanel:has(#chatInput:focus) .textChat {
+    width: 100%;
+  }
+}
+
+@media (max-height: 228px) and (orientation: landscape) {
+  #panel.crewPanel:has(#chatInput:focus) #replies {
+    display: none;
+  }
+  #panel.joinPanel:has(#room:focus) header,
+  #panel.joinPanel:has(#room:focus) .joinGrid section:first-child {
+    display: none;
+  }
+  #panel.joinPanel:has(#room:focus) .joinGrid {
+    grid-template-columns: 1fr;
+  }
+  #panel.joinPanel:has(#room:focus) .joinGrid strong {
+    display: none;
+  }
+}

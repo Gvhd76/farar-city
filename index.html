@@ -2,11 +2,11 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#09131e">
 <title>فرار از واقیت</title>
 <link rel="canonical" href="https://gvhd76.github.io/farar-city/">
-<meta name="description" content="شخصیتت رو انتخاب کن، پشت فرمان بشین و توی خیابون‌های یک شهر ایرانی به گشت‌وگذار برو. بازی سه‌بعدی فارسی برای موبایل.">
+<meta name="description" content="تنها یا با دوستات توی یک شهر ایرانی رانندگی کن. اتاق ۲ تا ۶ نفره بساز، توی بازی چت کن و با هم به سه قرار برسید. بازی سه‌بعدی فارسی برای موبایل.">
 <meta property="og:title" content="فرار از واقیت">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
@@ -39,12 +39,14 @@
       <button id="prefs" class="entry" data-act="prefs"></button>
     </div>
   </section>
-  <div class="utilities"><button id="sound" class="circle" data-act="sound" aria-label="صدا"></button><button id="expand" class="circle" data-act="screen" aria-label="تمام‌صفحه"></button></div>
+  <div class="utilities"><button id="onlineHome" data-act="online"></button><button id="sound" class="circle" data-act="sound" aria-label="صدا"></button><button id="expand" class="circle" data-act="screen" aria-label="تمام‌صفحه"></button></div>
   <div id="shortcuts"><button id="help" class="heroHelp" data-act="help">راهنمای بازی</button><button id="quickCup" class="heroHelp" data-act="quickCup">رقابت با آرین</button></div>
-  <div class="version"><i></i> نسخه ۱.۱۲.۰</div>
+  <div class="version"><i></i> نسخه ۱.۱۳.۰</div>
 </main>
 <div id="hud" hidden>
   <div id="look"></div>
+  <div id="crewHud"><button id="teamChat" data-act="online" aria-label="گفت‌وگو در اتاق"></button><div id="teamNav"></div></div>
+  <button data-act="online" id="teamPeek" hidden></button>
   <div id="cupTime"></div><div id="cupCount"></div><div id="cupGuide"></div>
   <div id="injury"></div><div id="rivals"></div>
   <div id="duel"></div><div id="hits" hidden></div><div id="focus" hidden></div>
