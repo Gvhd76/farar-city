@@ -3259,3 +3259,69 @@ input {
 #roofAmmo span {
   direction: ltr;
 }
+#crewNotice a {
+  display: inline-block;
+  color: #ffdc76;
+  text-decoration: underline;
+  padding: 4px 8px;
+  font-weight: 800;
+}
+#roofGame #combatRadar {
+  width: calc(1.72 * var(--d));
+  height: calc(1.72 * var(--d));
+  inset: auto;
+  left: var(--padX);
+  top: calc(var(--padY) + 0.98 * var(--d));
+  z-index: 1;
+  border: 1px solid #fff9;
+  border-radius: 22%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0d2136d9;
+  box-shadow: 0 3px 14px #0004;
+}
+#roofStick {
+  position: absolute;
+  left: calc(var(--padX) + 1cqw);
+  bottom: calc(var(--padY) + 1cqh);
+  width: calc(2.06 * var(--d));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #ffffff83;
+  box-shadow:
+    inset 0 0 18px #13141d5c,
+    0 4px 14px #0004;
+  background: #09183180;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+#roofStick i {
+  width: 41%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #fff, #bcd4dfee);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 9px #0006;
+  pointer-events: none;
+}
+#roofAmmo {
+  left: auto;
+  right: var(--padX);
+  bottom: calc(var(--padY) + var(--d) * 2.44);
+}
+#roofGame canvas {
+  touch-action: none;
+}
+#rivals > div[data-faction] {
+  border: 1px solid var(--flag);
+  background: #121c2ce6;
+  font-weight: 800;
+}
+#rivals > div[data-faction] i {
+  background: var(--flag);
+}
+#rivals > div[data-faction].warn {
+  background: #9e342b;
+}
