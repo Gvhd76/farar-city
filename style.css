@@ -3844,3 +3844,103 @@ input {
     gap: 0.45em;
   }
 }
+/* One thumb owns movement, the other owns the camera. */
+#stick i,
+#padKnob,
+#roofStick i {
+  width: 40%;
+  height: 40%;
+  pointer-events: none;
+  border: 2px solid #fff9;
+  background: linear-gradient(145deg, #fff, #bcd4dfec);
+  box-shadow: 0 3px 9px #0005;
+}
+#stick,
+#padBase,
+#roofStick {
+  touch-action: none;
+  box-shadow:
+    inset 0 0 16px #09152850,
+    0 3px 12px #09152840;
+}
+#social .sDrive [data-bit='16'] {
+  position: absolute;
+  right: 5%;
+  bottom: 123%;
+  width: clamp(44px, 13.1cqh, 77px);
+  color: var(--accent);
+  border-color: #ffe8a6;
+  background: #0a1a2ed9;
+}
+#social .sDrive [data-bit='16'].held {
+  color: var(--ink);
+  background: var(--accent);
+}
+#social #sunDash {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  direction: ltr;
+  min-height: 0;
+  padding: 0.32em 0.62em;
+  bottom: 2.9cqh;
+  border-radius: 1em;
+}
+#sunDash strong {
+  background: #ffcb35;
+  color: #082338;
+  min-width: 1.75em;
+  padding: 0.1em 0.3em;
+  border-radius: 0.58em;
+}
+#sunDash small {
+  font-size: 0.77em;
+  color: #e4edf4;
+}
+#sunDash b {
+  font-size: 1.25em;
+  margin: 0;
+  color: white;
+}
+#sunDash span {
+  border-left: var(--rim);
+  padding-left: 0.54em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  color: var(--sea);
+  direction: rtl;
+}
+#sunTurn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.44em;
+  top: calc(5.3cqh + var(--tap));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #102036e6;
+  border: var(--rim);
+  color: #e8ffff;
+  padding: 0.28em 0.8em;
+  border-radius: 2em;
+  box-shadow: 0 3px 8px #0002;
+}
+#sunTurn svg {
+  color: var(--sea);
+}
+#sunTurn.now {
+  background: var(--accent);
+  color: var(--ink);
+}
+#sunTurn.now svg {
+  color: var(--ink);
+}
+@container playfield (max-width:660px) {
+  #sunDash small {
+    display: none;
+  }
+  #sunDash span {
+    font-size: 0.85em;
+  }
+}
