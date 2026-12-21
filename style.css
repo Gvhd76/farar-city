@@ -3944,3 +3944,21 @@ input {
     font-size: 0.85em;
   }
 }
+
+/* Case file and neighbourhood contacts */
+#panel.nightBook {width:min(92cqw,38em);text-align:right}
+#panel .nightCard {padding:1em 1.15em;border-radius:1em;background:linear-gradient(112deg,#302334,#18314b);border:1px solid #ffffff25;border-right:4px solid #ffca3d;margin-bottom:.75em}
+#panel .nightCard.crew{border-right-color:#52efd0;background:linear-gradient(115deg,#112635,#144547)}
+#panel .nightCard header{display:flex;align-items:center;gap:.45em;color:#ffda68;font-size:.94em;font-weight:850;margin:0}
+#panel .nightCard.crew header{color:#79ffde}
+#panel .nightCard p{color:#fffbef;margin:.45em 0 0;text-align:right;line-height:1.85}
+.clanList{display:grid;gap:.38em;border-top:1px solid #fff3;padding-top:.85em;margin-top:.7em}
+.clanList small{color:#ccdae5;line-height:1.7}
+#panel .caseLink {color:#ffd86f;background:linear-gradient(120deg,#492f38,#263651);border-color:#e7ad485f}
+#hipDot {position:absolute;left:50%;top:50%;translate:-50% -50%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.4px #071622ac,0 1px 5px #000;pointer-events:none}
+#hipDot.hit{background:#ffcf47;box-shadow:0 0 0 2px #1f1211c2,0 0 9px #ff8e4a}
+#rivals [data-mask] span{color:#fff3b7;background:#8d1442}
+#panel .nightCard .caseArt{float:left;width:6.25em;height:5.75em;margin:-.2em .75em -.2em -.7em;filter:drop-shadow(0 5px 6px #0005)}
+#panel .nightCard{display:flow-root}
+#panel .nightCard header{justify-content:flex-start}
+@container playfield (max-width:620px){#panel .nightCard .caseArt{width:4.7em;height:4.5em}}
