@@ -3325,3 +3325,522 @@ input {
 #rivals > div[data-faction].warn {
   background: #9e342b;
 }
+/* Sunshine Square */
+.tinyMenu {
+  display: grid;
+  grid-template-columns: 1.26fr 1fr;
+  gap: 0.45em;
+}
+.tinyMenu .entry {
+  justify-content: center;
+  gap: 0.36em;
+  padding: 0 0.24em;
+  font-size: clamp(10px, calc(1.52 * var(--u)), 17px);
+}
+.tinyMenu .entry .end {
+  display: none;
+}
+#social {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: #163246;
+  color: #fff;
+  --sea: #67f5d6;
+  --ink: #091925;
+  --accent: #ffcb35;
+  --rim: 1px solid #d5faff36;
+  --tap: clamp(35px, 10.6cqh, 61px);
+  font:
+    700 clamp(12px, min(1.72cqw, 3.55cqh), 21px)/1.52 Vazir,
+    sans-serif;
+}
+#sunView,
+#sunHud,
+#sunOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#sunHud {
+  pointer-events: none;
+}
+#social button,
+#sunHud [data-touch] {
+  pointer-events: auto;
+}
+#social button,
+#social input,
+.sPlace,
+#sunDash,
+#sunStatus,
+.sPoints,
+#sunNote,
+#sunNet {
+  background: #0b1c2eef;
+  border: var(--rim);
+  border-radius: 0.9em;
+  min-height: var(--tap);
+  padding: 0.38em 0.92em;
+  box-shadow: 0 3px 9px #0a162629;
+}
+#social button {
+  font-weight: 850;
+  white-space: nowrap;
+  gap: 0.47em;
+}
+#social button:active,
+#social .held {
+  transform: translateY(2px);
+  background: #276667;
+  color: #fff;
+}
+#social button:disabled {
+  opacity: 0.45;
+}
+#social .sunny,
+#social [data-bit='1'] {
+  background: linear-gradient(125deg, #ffdf5b, #ffae13);
+  color: var(--ink);
+  border-color: #ffe594;
+  box-shadow:
+    0 3px 0 #af621b,
+    0 6px 12px #100f1640;
+}
+#social .mint,
+#sunPanel .picked {
+  background: var(--sea);
+  color: var(--ink);
+  border-color: var(--sea);
+}
+#social svg {
+  width: 1.36em;
+  height: 1.36em;
+  stroke-width: 2.4;
+  flex: none;
+}
+.sTop {
+  position: absolute;
+  top: max(3.9cqh, var(--inset-top));
+  left: var(--safeL);
+  right: var(--safeR);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.sPlace,
+.sPoints,
+.sRow,
+.sDest,
+.sDrive,
+#sunPanel header,
+.sCode,
+.sPlayer,
+.sLabel,
+.sSwatches,
+#sunStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.sPlace {
+  font-size: 1.16em;
+  background: #092339e8;
+}
+.sPlace svg,
+.sPoints svg,
+#sunPanel header > svg,
+#sunStatus b {
+  color: var(--accent);
+}
+.sPlace small {
+  color: var(--sea);
+  font-size: 0.76em;
+  border-right: var(--rim);
+  padding-right: 0.75em;
+}
+.sDest,
+.sDrive,
+#padBase,
+#sNearby,
+.sPending,
+#sunDash {
+  position: absolute;
+  bottom: max(5.5cqh, var(--inset-bottom));
+  right: var(--safeR);
+}
+#padBase,
+.sDrive.sLeft {
+  left: var(--safeL);
+  right: auto;
+}
+#padBase {
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 25.8cqh, 146px);
+  aspect-ratio: 1;
+  border: 2px solid #ffffff99;
+  border-radius: 50%;
+  background: #10203680;
+  box-shadow: inset 0 0 22px #12202e50;
+}
+#padKnob {
+  display: block;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffffe3;
+  box-shadow: 0 4px 11px #0c193960;
+}
+.sDest {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.72em;
+}
+#social .sDest > .sunny {
+  font-size: 1.2em;
+  min-height: calc(var(--tap) * 1.17);
+}
+#sNearby,
+.sPending,
+#sunDash {
+  right: 50%;
+  transform: translateX(50%);
+}
+.sPending {
+  bottom: auto;
+  top: 4cqh;
+}
+#sunOverlay {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(114deg, #071525a8, #07152560);
+  padding: 3cqh var(--safeR) 3cqh var(--safeL);
+}
+#sunOverlay.store {
+  place-items: center start;
+  background: linear-gradient(to left, #0611258c, transparent 70%);
+}
+#sunPanel {
+  width: min(86cqw, 37em);
+  align-self: center;
+  max-height: 94cqh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--rim);
+  border-radius: 1.48em;
+  background: linear-gradient(130deg, #142e42fc, #0a1525fc);
+  padding: 1em 1.28em;
+  box-shadow: 0 1.4em 4.7em #08142270;
+  scrollbar-width: thin;
+}
+#sunPanel,
+#sunPanel * {
+  touch-action: pan-y;
+}
+#sunPanel header {
+  padding-bottom: 0.4em;
+  font-size: 1.19em;
+}
+#sunPanel header h2 {
+  flex: 1;
+  margin: 0;
+  font: 400 1.65em/1.26 Lale;
+}
+#sunPanel header button,
+#social .sCode button {
+  border-radius: 50%;
+  padding: 0.46em;
+  min-height: 0;
+}
+#sunPanel p {
+  color: #c3d4e5;
+  line-height: 1.8;
+  margin: 0.62em 0;
+}
+#sunPanel .sRow {
+  margin-top: 0.62em;
+}
+#sunPanel .sRow > *,
+#sunPanel > .sunny {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+#sunPanel input {
+  background: #050e1d;
+  user-select: text;
+  letter-spacing: 0.14em;
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+#sunPanel input::placeholder {
+  font-size: 0.81em;
+  letter-spacing: 0;
+}
+#sunPanel .sExit {
+  color: #ffaca0;
+}
+.sRibbon,
+.sCode {
+  border-radius: 0.85em;
+  border: 1px solid #70eee442;
+  background: linear-gradient(110deg, #12495c, #0d3748);
+  color: #e6fffa;
+  font-weight: 850;
+  padding: 0.6em 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7em;
+}
+.sRibbon {
+  background:
+    repeating-linear-gradient(118deg, transparent 0 10px, #44e9dc0d 11px 20px),
+    linear-gradient(110deg, #194960, #0d3748);
+  min-height: 3.4em;
+}
+.sRibbon small,
+.sPlayer .ok,
+#sunFeed {
+  color: var(--sea);
+}
+.sCode {
+  padding: 0.32em 0.84em;
+}
+.sCode bdi,
+.sInvite {
+  font: bold 1.44em monospace;
+  color: #ffe08b;
+  letter-spacing: 0.14em;
+  user-select: all;
+}
+.sPlayer {
+  border-bottom: 1px solid #ffffff15;
+  min-height: 2.72em;
+}
+.sPlayer.me {
+  color: var(--accent);
+}
+.sPlayer strong {
+  width: 1.83em;
+  color: #acbad1;
+  text-align: center;
+}
+.sPlayer small {
+  color: #b4cbe0;
+  flex: 1;
+}
+.sPlayer b {
+  font-variant-numeric: tabular-nums;
+}
+#sunPanel .sPlayer button {
+  font-size: 0.84em;
+  min-height: 2.4em;
+  padding: 0.35em 0.72em;
+}
+#sunPanel .sPlayer .muted {
+  color: #ffb99b;
+}
+#sunFeed {
+  padding: 0.36em 0.74em;
+  margin-top: 0.36em;
+  background: #050e1d80;
+  border-radius: 0.58em;
+  font-size: 0.93em;
+}
+#sunOverlay.store #sunPanel {
+  width: min(46cqw, 29em);
+}
+.sOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.43em;
+  margin: 0.36em 0;
+}
+#sunPanel .sOptions button {
+  font-size: 0.95em;
+  min-height: calc(0.88 * var(--tap));
+  padding: 0.22em;
+}
+.sSwatches,
+.sLabel {
+  justify-content: space-between;
+  margin: 0.86em 0;
+}
+#sunPanel .sSwatches button {
+  width: 14%;
+  aspect-ratio: 1;
+  min-height: 0;
+  background: var(--paint);
+  color: #393219;
+  border: 2px solid #ffffff78;
+  border-radius: 100%;
+  padding: 0;
+}
+#sunPanel .sSwatches .picked {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+#sunPanel .sRow > bdi {
+  text-align: center;
+}
+#social .sDrive {
+  gap: 0.93em;
+  direction: ltr;
+}
+#social .sDrive button {
+  border-radius: 50%;
+  font-size: clamp(18px, 5.5cqh, 33px);
+  width: clamp(53px, 16.3cqh, 94px);
+  aspect-ratio: 1;
+  min-height: 0;
+  background-color: #0b1c2ec9;
+  border: 2px solid #fff9;
+}
+#social .sDrive button.held {
+  color: #0a1d2e;
+  background: #70ffdf;
+}
+#sunStatus,
+#sunDash {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+#sunStatus {
+  position: absolute;
+  right: 50%;
+  transform: translateX(50%);
+  overflow: hidden;
+  gap: 1em;
+}
+#sunStatus i {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  background: var(--sea);
+}
+#sunDash b {
+  color: var(--accent);
+  margin-left: 0.5em;
+}
+#sunCount {
+  position: absolute;
+  top: 26%;
+  width: 100%;
+  color: #ffdb58;
+  text-align: center;
+  font: 400 min(8cqw, 13cqh) Lale;
+  text-shadow:
+    0 4px #0a1728,
+    0 0 15px #091a2dbf;
+}
+#sunNote,
+#sunNet {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #132438fa;
+  border-color: #ffc3459e;
+  color: #ffe595;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  z-index: 4;
+  pointer-events: none;
+}
+#sunNet {
+  top: 18%;
+  font-size: 0.91em;
+  min-height: 2.26em;
+}
+#social [data-s='reset'] {
+  font-size: 0.89em;
+}
+@container playfield (max-aspect-ratio: 1.9) {
+  #social [data-s='reset'] {
+    font-size: 0;
+    width: 42px;
+  }
+  #social [data-s='reset'] svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sPlace small {
+    display: none;
+  }
+}
+@container playfield (max-height: 430px) {
+  #sunPanel {
+    padding: 0.7em 1.04em;
+  }
+  #sunPanel .sRow {
+    margin-top: 0.44em;
+  }
+  #sunPanel button {
+    min-height: clamp(32px, 9.28cqh, 40px);
+  }
+  #sunPanel header {
+    font-size: 1.08em;
+  }
+  .sPlayer {
+    min-height: 2.42em;
+  }
+}
+#sunTags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#sunTags span {
+  padding: 0.12em 0.65em;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #09192cd9;
+  color: var(--sea);
+  border: 1px solid #6affd87a;
+  border-radius: 1em;
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+#sunCount.long {
+  font-size: min(4cqw, 7cqh);
+}
+#sunDash {
+  bottom: 2.7cqh;
+  min-height: 0;
+  padding: 0.3em 0.85em;
+}
+#roofInput {
+  font: inherit;
+  border: var(--rim, 1px solid #559091);
+  border-radius: 0.5em;
+  background: #173248;
+  padding: 0.3em 1em;
+  color: white;
+}
+.sCode [data-s='link'] {
+  font-size: 0.82em;
+  min-height: 2.55em !important;
+  padding: 0 0.7em !important;
+  border-radius: 0.72em !important;
+}
+.sCode span {
+  font-size: 0.91em;
+}
+@container playfield (max-width: 685px) {
+  .sCode [data-s='link'] svg {
+    display: none;
+  }
+  .sCode {
+    padding: 0.3em 0.6em;
+    gap: 0.45em;
+  }
+}

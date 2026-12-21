@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#09131e">
-<title>فرار از واقیت</title>
+<title>فرار از واقعیت</title>
 <link rel="canonical" href="https://gvhd76.github.io/farar-city/">
-<meta name="description" content="تنها یا با دوستات توی یک شهر ایرانی رانندگی کن. اتاق ۲ تا ۶ نفره بساز، توی شهر چت کن و در بارانداز با آرین یا حداکثر سه دوست مبارزه کن. بازی سه‌بعدی فارسی برای موبایل.">
-<meta property="og:title" content="فرار از واقیت">
+<meta name="description" content="در میدان آفتاب برای دو تا چهار نفر اتاق خصوصی بساز، با دوستات مسابقه بده و با امتیاز مسابقه رنگ ماشینت رو عوض کن. بازی سه‌بعدی فارسی برای موبایل.">
+<meta property="og:title" content="فرار از واقعیت">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:image" content="https://gvhd76.github.io/farar-city/city.webp">
@@ -18,15 +18,16 @@
 </head>
 <body>
 <div id="stage">
+<section id="social" dir="rtl" hidden></section>
 <canvas id="world" hidden></canvas>
 <main id="home">
   <div class="art"></div>
   <div class="shade"></div>
   <div id="specks"></div>
   <section class="menu">
-    <h1 aria-label="فرار از واقیت">
+    <h1 aria-label="فرار از واقعیت">
       <span class="line1">فرار <small>از</small></span>
-      <span class="line2">واقیت</span>
+      <span class="line2">واقعیت</span>
       <svg viewBox="0 0 310 38" class="swash" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffb512" d="M1 27L16 21 3 21 57 13 44 12 142 6 107 5 296 1 270 5 306 4 282 9 309 11 293 14 304 15 246 17 264 19 198 19 274 23 134 21 47 28 58 24 6 33 33 26Z"/><path fill="#ffcf36" d="M48 32L129 22 230 21 125 25Z M81 7 L210 1 162 5Z"/></svg>
     </h1>
     <div id="launchHint" role="status">
@@ -34,14 +35,15 @@
       <p>اگر این پیام باقی موند، لینک بازی رو در Chrome باز کن. اجرای جاوااسکریپت باید برای این صفحه فعال باشه.</p>
     </div>
     <div class="items">
-      <button id="start" class="entry primary" data-act="play"></button>
-      <button id="pick" class="entry" data-act="pick"></button>
-      <button id="prefs" class="entry" data-act="prefs"></button>
+      <button id="socialHome" class="entry primary"></button>
+      <button id="start" class="entry" data-act="play"></button>
+      <div class="tinyMenu"><button id="pick" class="entry" data-act="pick"></button>
+      <button id="prefs" class="entry" data-act="prefs"></button></div>
     </div>
   </section>
   <div class="utilities"><button id="onlineHome" data-act="online"></button><button id="sound" class="circle" data-act="sound" aria-label="صدا"></button><button id="expand" class="circle" data-act="screen" aria-label="تمام‌صفحه"></button></div>
   <div id="shortcuts"><button id="help" class="heroHelp" data-act="help">راهنمای بازی</button><button id="quickCup" class="heroHelp" data-act="quickCup">رقابت با آرین</button><button id="quickRoof" class="heroHelp" data-act="roof">مبارزه</button></div>
-  <div class="version"><i></i> نسخه ۱.۱۵.۰</div>
+  <div class="version"><i></i> نسخه ۱.۱۶.۰</div>
 </main>
 <div id="hud" hidden>
   <div id="look"></div>
