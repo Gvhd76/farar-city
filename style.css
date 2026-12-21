@@ -3962,3 +3962,14 @@ input {
 #panel .nightCard{display:flow-root}
 #panel .nightCard header{justify-content:flex-start}
 @container playfield (max-width:620px){#panel .nightCard .caseArt{width:4.7em;height:4.5em}}
+/* Driving notices leave the instrument cluster and touch pedals unobstructed. */
+#hud.inCar:not([hidden]):not(.racing):has(#use) ~ #toast {
+  top: max(14cqh, 46px);
+  bottom: auto;
+  max-width: 46cqw;
+  padding: .43em .9em;
+  font-size: .96em;
+}
+#hud.inCar:not([hidden]):not(.racing):has(#intel:not(:empty)) ~ #toast {
+  top: max(24cqh, 78px);
+}
