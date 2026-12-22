@@ -3973,3 +3973,9 @@ input {
 #hud.inCar:not([hidden]):not(.racing):has(#intel:not(:empty)) ~ #toast {
   top: max(24cqh, 78px);
 }
+#panel.chooser {width:min(95cqw,153cqh,860px)}
+.choices {grid-template-columns:repeat(3,1fr) 1.16fr;grid-template-rows:repeat(2,1fr)}
+.choices .person {min-width:0;aspect-ratio:1.28}
+.choices [data-act="choose:6"] {grid-area:1/4/3/5;aspect-ratio:auto;background:#061236}
+.choices [data-act="choose:6"] .face {background-image:var(--sunrise);background-size:auto 90%;background-position:center top;background-repeat:no-repeat;aspect-ratio:auto;bottom:0;translate:none}
+.choices [data-act="choose:6"] small{color:#4efaff;font-weight:800}
