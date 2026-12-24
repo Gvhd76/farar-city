@@ -1,4 +1,4 @@
-const key = 'farar-1.19.0'
+const key = 'farar-1.19.2'
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches
@@ -7,9 +7,12 @@ self.addEventListener('install', (e) =>
         c.addAll([
           './',
           './app.js',
+          './errors.js',
           './style.css',
           './icon.svg',
           './city.webp',
+          './sunrise.jpg',
+          './samples.bin',
           './people.webp',
           './title.woff2',
           './text.woff2',
