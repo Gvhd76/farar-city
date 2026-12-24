@@ -33,13 +33,11 @@ jobs:
       - name: Copy built files
         run: |
           cd site
-          for f in source/public/*; do
+          for f in ../source/public/*; do
             name=$(basename "$f")
             case "$name" in Farar.html|*.map) continue ;; esac
             cp "$f" "$name"
           done
-          sv=", index.html
-"
       - name: Commit when the build changed
         run: |
           cd site
