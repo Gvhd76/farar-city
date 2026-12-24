@@ -43,8 +43,6 @@ jobs:
             cp "$f" "site/$name"
             cp "$f" "live/$name"
           done
-          sv=", index.html
-"
       - name: Publish to gh-pages (the live site)
         id: live
         run: |
