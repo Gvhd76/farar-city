@@ -43,7 +43,7 @@
   </section>
   <div class="utilities"><button id="onlineHome" data-act="online"></button><button id="sound" class="circle" data-act="sound" aria-label="صدا"></button><button id="expand" class="circle" data-act="screen" aria-label="تمام‌صفحه"></button></div>
   <div id="shortcuts"><button id="help" class="heroHelp" data-act="help">راهنمای بازی</button><button id="quickCup" class="heroHelp" data-act="quickCup">رقابت با آرین</button><button id="quickRoof" class="heroHelp" data-act="roof">مبارزه</button></div>
-  <div class="version"><i></i> نسخه ۱.۱۹.۱</div>
+  <div class="version"><i></i> نسخه <span data-app-version>۱.۱۹.۲</span></div>
 </main>
 <div id="hud" hidden>
   <div id="look"></div>
@@ -72,6 +72,14 @@
 <div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
 <div id="toast" hidden></div>
 </div>
+<div id="rotateHint" role="status" aria-live="polite">برای تجربهٔ بهتر، گوشی را افقی بگیر. بازی افقی اجرا می‌شود.</div>
+<aside id="apiNotice" role="status" aria-live="polite" hidden>
+  <span id="apiNoticeText"></span>
+  <button id="apiNoticeClose" type="button" aria-label="بستن پیام">×</button>
+</aside>
+<script src="version.js" defer></script>
+<script src="api-config.js" defer></script>
 <script src="errors.js" defer></script>
+<script src="online-api.mjs" type="module"></script>
 <script src="app.js" type="module"></script>
 </body></html>

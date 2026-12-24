@@ -1,7 +1,13 @@
-const key = 'farar-1.19.1'
+importScripts('./version.js')
+
+const key = `farar-${self.FARAR_APP_VERSION}`
 const assets = [
   './',
+  './index.html',
   './app.js',
+  './online-api.mjs',
+  './api-config.js',
+  './version.js',
   './errors.js',
   './style.css',
   './icon.svg',

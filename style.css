@@ -45,6 +45,23 @@
     --inset-top: env(safe-area-inset-right, 0px);
     --inset-bottom: env(safe-area-inset-left, 0px);
   }
+  #stage #overlay {
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100dvw;
+    height: 100dvh;
+    transform: translateY(100dvw) rotate(-90deg);
+    transform-origin: top left;
+  }
+  #stage #overlay #panel {
+    width: min(94vw, 640px) !important;
+    max-height: 78dvh !important;
+    padding: clamp(14px, 3.5vw, 24px);
+    font-size: clamp(14px, 3.7vw, 18px);
+  }
 }
 #stage > * {
   --safeL: max(3.2cqw, var(--inset-left));
@@ -311,6 +328,70 @@ h1 span {
   direction: ltr;
   align-items: center;
   gap: 12px;
+}
+
+#rotateHint {
+  display: none;
+  position: fixed;
+  z-index: 2147483646;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(92vw, 520px);
+  padding: 9px 14px;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  background: #101c29ed;
+  color: #fff;
+  font: 500 14px/1.7 Vazir, Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  #rotateHint {
+    display: block;
+  }
+}
+#apiNotice {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(94vw, 560px);
+  padding: 10px 12px 10px 16px;
+  border: 1px solid #ffbf1870;
+  border-radius: 14px;
+  background: #101c29f5;
+  color: #fff;
+  font: 500 14px/1.7 Vazir, Arial, sans-serif;
+  box-shadow: 0 8px 24px #0008;
+  text-align: right;
+  pointer-events: none;
+}
+#apiNotice[hidden] {
+  display: none;
+}
+#apiNotice span {
+  flex: 1;
+}
+#apiNotice button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff35;
+  border-radius: 9px;
+  background: #ffffff12;
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  pointer-events: auto;
+}
+body:has(#apiNotice:not([hidden])) #rotateHint {
+  display: none;
 }
 .utilities {
   top: max(var(--inset-top), 4.5%);
