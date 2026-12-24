@@ -21,6 +21,10 @@ jobs:
           path: site
       - uses: actions/checkout@v4
         with:
+          ref: gh-pages
+          path: live
+      - uses: actions/checkout@v4
+        with:
           repository: Gvhd76/farar-source
           path: source
       - uses: actions/setup-node@v4
@@ -33,29 +37,40 @@ jobs:
           npm run build
       - name: Copy built files
         run: |
-          cd site
-          for f in ../source/public/*; do
+          for f in source/public/*; do
             name=$(basename "$f")
             case "$name" in Farar.html|*.map) continue ;; esac
-            cp "$f" "$name"
+            cp "$f" "site/$name"
+            cp "$f" "live/$name"
           done
-      - name: Commit when the build changed
-        id: commit
+          sv=", index.html
+"
+      - name: Publish to gh-pages (the live site)
+        id: live
+        run: |
+          cd live
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Live site already up to date'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m 'Deploy from farar-source [auto]'
+          git push origin gh-pages
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Mirror the same files on main
         run: |
           cd site
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          if git diff --cached --quiet; then
-            echo 'Already up to date'
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Deploy from farar-source [auto]'
-          git push
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          git push origin main
       - name: Rebuild GitHub Pages
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.live.outputs.changed == 'true'
         run: |
           curl -sf -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
