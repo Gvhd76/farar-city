@@ -1,0 +1,54 @@
+name: Build site from farar-source
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message || '', '[auto]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: Gvhd76/farar-source
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build
+        working-directory: source
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Copy built files
+        run: |
+          cd site
+          for f in source/public/*; do
+            name=$(basename "$f")
+            case "$name" in Farar.html|*.map) continue ;; esac
+            cp "$f" "$name"
+          done
+          sv=", index.html
+"
+      - name: Commit when the build changed
+        run: |
+          cd site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Already up to date'
+            exit 0
+          fi
+          git commit -m 'Deploy from farar-source [auto]'
+          git push
