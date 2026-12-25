@@ -1,24 +1,26 @@
-const key = 'farar-1.19.2'
+const key = 'farar-1.19.3'
+// Keep this list equal to the assets shipped by the GitHub Pages and relay builds.
+// A failed download rejects install, so the previous cache stays active.
+const assets = [
+  './',
+  './index.html',
+  './app.js',
+  './errors.js',
+  './style.css',
+  './icon.svg',
+  './city.webp',
+  './sunrise.jpg',
+  './samples.bin',
+  './people.webp',
+  './title.woff2',
+  './text.woff2',
+  './app.webmanifest',
+]
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches
       .open(key)
-      .then((c) =>
-        c.addAll([
-          './',
-          './app.js',
-          './errors.js',
-          './style.css',
-          './icon.svg',
-          './city.webp',
-          './sunrise.jpg',
-          './samples.bin',
-          './people.webp',
-          './title.woff2',
-          './text.woff2',
-          './app.webmanifest',
-        ]),
-      )
+      .then((c) => c.addAll(assets.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   ),
 )
