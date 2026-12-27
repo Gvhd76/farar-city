@@ -1,4 +1,4 @@
-const key = 'farar-1.19.3'
+const key = 'farar-1.20.1'
 // Keep this list equal to the assets shipped by the GitHub Pages and relay builds.
 // A failed download rejects install, so the previous cache stays active.
 const assets = [
