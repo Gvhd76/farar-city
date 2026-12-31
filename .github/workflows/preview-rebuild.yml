@@ -2,6 +2,8 @@ name: Preview build from feat/vehicles-rebuild
 
 on:
   workflow_dispatch:
+  push:
+    branches: [preview/rebuild]
 
 permissions:
   contents: write
